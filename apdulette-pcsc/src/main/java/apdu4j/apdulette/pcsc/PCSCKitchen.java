@@ -70,7 +70,8 @@ public final class PCSCKitchen implements KitchenManager {
         // cancellation mid-cook keeps the kitchen busy until the handler actually returns.
         var taken = new AtomicBoolean(false);
         // Serve the first card at any allocated stove, on that stove's worker, then stop watching.
-        CardWatch watch = selector.onCard((reader, stack) -> {
+        var watch = new CompletableFuture<CardWatch>();
+        watch.complete(selector.onCard((reader, stack) -> {
             if (!taken.compareAndSet(false, true)) {
                 return;
             }
@@ -78,17 +79,19 @@ public final class PCSCKitchen implements KitchenManager {
             // sees the kitchen free for the next handler.
             try {
                 T value = runHandler(decorate.apply(stack), handler);
+                watch.thenAccept(CardWatch::close);
                 release();
                 future.complete(value);
             } catch (Throwable t) {
+                watch.thenAccept(CardWatch::close);
                 release();
                 future.completeExceptionally(t);
             }
-        });
+        }));
         // Closing the watch also frees on cancellation before a card ever arrives; the token loses to
         // an in-flight handler, so the kitchen stays claimed until that handler returns.
         future.whenComplete((r, t) -> {
-            watch.close();
+            watch.thenAccept(CardWatch::close);
             if (taken.compareAndSet(false, true)) {
                 release();
             }
