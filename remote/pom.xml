@@ -7,7 +7,7 @@
     <parent>
         <groupId>pro.javacard</groupId>
         <artifactId>apdu4j</artifactId>
-        <version>26.10.28-SNAPSHOT</version>
+        <version>26.11.29-SNAPSHOT</version>
     </parent>
 
     <artifactId>apdu4j-remote</artifactId>
@@ -29,7 +29,7 @@
         <dependency>
             <groupId>tools.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
-            <version>3.2.4</version>
+            <version>3.3.0</version>
         </dependency>
         <!-- Testing -->
         <dependency>

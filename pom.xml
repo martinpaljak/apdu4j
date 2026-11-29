@@ -4,14 +4,14 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>pro.javacard</groupId>
     <artifactId>apdu4j</artifactId>
-    <version>26.10.28-SNAPSHOT</version>
+    <version>26.11.29-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>apdu4j</name>
     <url>https://github.com/martinpaljak/apdu4j</url>
     <description>Working with smart card readers? This is for you.</description>
     <inceptionYear>2015</inceptionYear>
     <properties>
-        <project.build.outputTimestamp>2026-10-28T18:51:31Z</project.build.outputTimestamp>
+        <project.build.outputTimestamp>2026-11-29T15:47:44Z</project.build.outputTimestamp>
     </properties>
     <scm>
         <url>https://github.com/martinpaljak/apdu4j</url>
@@ -203,7 +203,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
-                <version>3.6.3</version>
+                <version>3.7.0</version>
                 <executions>
                     <execution>
                         <id>enforce-maven-version</id>
@@ -217,7 +217,7 @@
                                     <message>Project requires JDK 17+</message>
                                 </requireJavaVersion>
                                 <requireMavenVersion>
-                                    <version>[3.10.0,)</version>
+                                    <version>[3.10.2,)</version>
                                 </requireMavenVersion>
                                 <requirePluginVersions/>
                             </rules>

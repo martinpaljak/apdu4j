@@ -7,7 +7,7 @@
     <parent>
         <groupId>pro.javacard</groupId>
         <artifactId>apdu4j</artifactId>
-        <version>26.10.28-SNAPSHOT</version>
+        <version>26.11.29-SNAPSHOT</version>
     </parent>
 
     <artifactId>apdu4j-pcsc</artifactId>
@@ -35,7 +35,7 @@
         <dependency>
             <groupId>pro.javacard</groupId>
             <artifactId>apdu4j-jnasmartcardio</artifactId>
-            <version>26.10.28-SNAPSHOT</version>
+            <version>26.11.29-SNAPSHOT</version>
         </dependency>
         <!-- Config file for aliases -->
         <dependency>
@@ -62,13 +62,13 @@
         <dependency>
             <groupId>io.cucumber</groupId>
             <artifactId>cucumber-java</artifactId>
-            <version>8.0.4</version>
+            <version>8.1.0</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>io.cucumber</groupId>
             <artifactId>cucumber-junit-platform-engine</artifactId>
-            <version>8.0.4</version>
+            <version>8.1.0</version>
             <scope>test</scope>
         </dependency>
         <dependency>
